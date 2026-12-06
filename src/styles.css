@@ -7,16 +7,22 @@ body {
 
 header {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding: 0.75rem 1rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
   border-bottom: 1px solid #ccc;
+  text-align: center;
+}
+
+header strong {
+  font-size: 1.5rem;
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
 }
 
@@ -41,4 +47,75 @@ select:focus-visible,
 main:focus-visible {
   outline: 3px solid #e08a00;
   outline-offset: 2px;
+}
+
+.cards {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 48rem) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 70rem) {
+  .cards {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.card {
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.card h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.card p {
+  margin: 0.25rem 0;
+}
+
+.status {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 6px solid #1f4e79;
+  background: #f1f4f8;
+}
+
+.status.error {
+  border-left-color: #a61b1b;
+}
+
+button {
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  color: #fff;
+  background: #1f4e79;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input {
+  padding: 0.3rem 0.5rem;
+  font: inherit;
+}
+
+.search {
+  margin-bottom: 1rem;
+}
+
+.search label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: bold;
 }

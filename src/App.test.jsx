@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { expect, test } from "vitest";
 import App from "./App.jsx";
+import { beforeEach, expect, test, vi } from "vitest";
 
 function renderAt(path) {
   return render(
@@ -10,6 +10,10 @@ function renderAt(path) {
     </MemoryRouter>
   );
 }
+
+beforeEach(() => {
+  vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {})));
+});
 
 test("the home path redirects to the books page", () => {
   renderAt("/");
