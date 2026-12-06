@@ -5,5 +5,5 @@ export default function EntryForm() {
     document.title = "Entry Form | Reading Planner";
   }, []);
 
-  return <h1>Add to your plan</h1>;
+  return <h1>Add to Your Plan</h1>;
 }

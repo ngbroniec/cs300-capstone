@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 export default function PlanPage() {
   useEffect(() => {
-    document.title = "My plan | Reading Planner";
+    document.title = "My Plan | Reading Planner";
   }, []);
 
   return (
