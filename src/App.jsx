@@ -12,6 +12,7 @@ export default function App() {
   const [books, setBooks] = useState([]);
   const [status, setStatus] = useState("loading");
   const [attempt, setAttempt] = useState(0);
+  const [entries, setEntries] = useState([]); // reading plan
 
   useEffect(() => {
     let ignore = false;
@@ -38,6 +39,10 @@ export default function App() {
     };
   }, [attempt]);
 
+    function addEntry(bookId, minutes) {
+    setEntries([...entries, { id: crypto.randomUUID(), bookId, minutes }]);
+  }
+
   return (
     <Routes>
       <Route element={<Layout />}>
@@ -62,8 +67,18 @@ export default function App() {
             />
           }
         />
-        <Route path="plan" element={<Plan />} />
-        <Route path="plan/new" element={<EntryForm />} />
+                <Route path="plan" element={<Plan entries={entries} books={books} />} />
+        <Route
+          path="plan/new"
+          element={
+            <EntryForm
+              books={books}
+              status={status}
+              onRetry={() => setAttempt(attempt + 1)}
+              onAddEntry={addEntry}
+            />
+          }
+        />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

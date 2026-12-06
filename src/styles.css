@@ -1,6 +1,6 @@
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  font-family: system-ui, Verdana;
   line-height: 1.5;
   color: #1b2430;
 }
@@ -16,7 +16,7 @@ header {
 }
 
 header strong {
-  font-size: 1.5rem;
+  font-size: 3rem;
 }
 
 nav {
@@ -27,7 +27,7 @@ nav {
 }
 
 a {
-  color: #1f4e79;
+  color: #0d5ea9;
 }
 
 nav a[aria-current="page"] {
@@ -45,7 +45,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 main:focus-visible {
-  outline: 3px solid #e08a00;
+  outline: 3px solid #ffae00;
   outline-offset: 2px;
 }
 
@@ -87,12 +87,12 @@ main:focus-visible {
 .status {
   margin-top: 1rem;
   padding: 0.75rem 1rem;
-  border-left: 6px solid #1f4e79;
+  border-left: 6px solid #1e8f64;
   background: #f1f4f8;
 }
 
 .status.error {
-  border-left-color: #a61b1b;
+  border-left-color: #ff1919;
 }
 
 button {
@@ -118,4 +118,28 @@ input {
   display: block;
   margin-bottom: 0.25rem;
   font-weight: bold;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: bold;
+}
+
+select {
+  padding: 0.3rem 0.5rem;
+  font: inherit;
+}
+
+[aria-invalid="true"] {
+  border: 2px solid #ff1616;
+}
+
+.error {
+  margin: 0.25rem 0 0;
+  color: #730000;
 }
