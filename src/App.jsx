@@ -1,4 +1,5 @@
 import "./styles.css";
+import { useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router";
 import Layout from "./components/Layout.jsx";
 import BooksPage from "./pages/BooksPage.jsx";
@@ -8,11 +9,49 @@ import EntryForm from "./pages/EntryForm.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 export default function App() {
+  const [books, setBooks] = useState([]);
+  const [status, setStatus] = useState("loading");
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let ignore = false;
+
+    async function loadBooks() {
+      setStatus("loading");
+      try {
+        const response = await fetch(`${import.meta.env.BASE_URL}data/books.json`);
+        if (!response.ok) {
+          throw new Error("Bad response");
+        }
+        const data = await response.json();
+        if (ignore) return;
+        setBooks(data);
+        setStatus(data.length === 0 ? "empty" : "success");
+      } catch {
+        if (!ignore) setStatus("error");
+      }
+    }
+
+    loadBooks();
+    return () => {
+      ignore = true;
+    };
+  }, [attempt]);
+
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Navigate to="/books" replace />} />
-        <Route path="books" element={<BooksPage />} />
+        <Route
+          path="books"
+          element={
+            <BooksPage
+              books={books}
+              status={status}
+              onRetry={() => setAttempt(attempt + 1)}
+            />
+          }
+        />
         <Route path="books/:id" element={<BookDetailPage />} />
         <Route path="plan" element={<Plan />} />
         <Route path="plan/new" element={<EntryForm />} />
