@@ -52,7 +52,16 @@ export default function App() {
             />
           }
         />
-        <Route path="books/:id" element={<BookDetailPage />} />
+        <Route
+          path="books/:id"
+          element={
+            <BookDetailPage
+              books={books}
+              status={status}
+              onRetry={() => setAttempt(attempt + 1)}
+            />
+          }
+        />
         <Route path="plan" element={<Plan />} />
         <Route path="plan/new" element={<EntryForm />} />
         <Route path="*" element={<NotFoundPage />} />

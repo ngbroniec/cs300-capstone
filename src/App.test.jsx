@@ -21,12 +21,38 @@ test("the home path redirects to the books page", () => {
 });
 
 test("an unknown path shows the not-found page with a link back", () => {
-  renderAt("/nope");
+  renderAt("/notfound");
   expect(screen.getByRole("heading", { name: "Page not found" })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Back to the book list" })).toHaveAttribute("href", "/books");
 });
 
-test("a book id in the URL is read by the detail page", () => {
+function stubBooks() {
+  const books = [
+    {
+      id: "books-02",
+      title: "River Sketches",
+      creator: "Leo Park",
+      category: "Art",
+      minutes: 180,
+      description: "Fictional practice book for the art collection.",
+    },
+  ];
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve(books) }))
+  );
+}
+
+test("opens the detail page for a valid book id", async () => {
+  stubBooks();
   renderAt("/books/books-02");
-  expect(screen.getByRole("heading", { name: "Book books-02" })).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: "River Sketches" })).toBeInTheDocument();
+  expect(screen.getByText("by Leo Park")).toBeInTheDocument();
+});
+
+test("shows a link back to the list for an unknown book id", async () => {
+  stubBooks();
+  renderAt("/books/books-99");
+  expect(await screen.findByRole("heading", { name: "Book Not Found" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Back to Book List" })).toHaveAttribute("href", "/books");
 });

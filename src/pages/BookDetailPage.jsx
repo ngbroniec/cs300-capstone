@@ -1,12 +1,57 @@
 import { useEffect } from "react";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
+import StatusMessage from "../components/StatusMessages.jsx";
 
-export default function BookDetailPage() {
+export default function BookDetailPage({ books, status, onRetry }) {
   const { id } = useParams();
+  const book = books.find((b) => b.id === id);
+  const loaded = status === "success" || status === "empty";
+
+  let title = "Book Details";
+  if (loaded) {
+    title = book ? book.title : "Book Not Found";
+  }
 
   useEffect(() => {
-    document.title = "Book Details | Reading Planner";
-  }, []);
+    document.title = `${title} | Reading Planner`;
+  }, [title]);
 
-  return <h1>Book {id}</h1>;
+  let content;
+  if (status === "loading") {
+    content = <StatusMessage kind="loading" message="Loading book..." />;
+  } else if (status === "error") {
+    content = (
+      <StatusMessage
+        kind="error"
+        message="We could not load the book."
+        actionLabel="Retry"
+        onAction={onRetry}
+      />
+    );
+  } else if (!book) {
+    content = <p>Sorry, we couldn't find a book with the ID "{id}".</p>;
+  } else {
+    content = (
+      <>
+        <p>by {book.creator}</p>
+        <p>
+          {book.category} · {book.minutes} min
+        </p>
+        <p>{book.description}</p>
+        <p>
+          <Link to={`/plan/new?book=${book.id}`}>Add to Plan</Link>
+        </p>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <h1>{title}</h1>
+      {content}
+      <p>
+        <Link to="/books">Back to Book List</Link>
+      </p>
+    </>
+  );
 }
