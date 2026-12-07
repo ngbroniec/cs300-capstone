@@ -11,8 +11,8 @@ export default function BooksPage({ books, status, onRetry }) {
     document.title = "Books | Reading Planner";
   }, []);
 
-  const shownBooks = books.filter((book) =>
-    `${book.title} ${book.creator} ${book.category}`
+    const shownBooks = books.filter((book) =>
+    `${book.title} ${book.creator ?? ""} ${book.category ?? ""}`
       .toLowerCase()
       .includes(query.toLowerCase())
   );

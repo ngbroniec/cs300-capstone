@@ -33,11 +33,12 @@ export default function BookDetailPage({ books, status, onRetry }) {
   } else {
     content = (
       <>
-        <p>by {book.creator}</p>
+        <p>by {book.creator ?? "Unknown creator"}</p>
         <p>
-          {book.category} · {book.minutes} min
+          {book.category ?? "Uncategorized"} ·{" "}
+          {book.minutes ? `${book.minutes} min` : "Time not listed"}
         </p>
-        <p>{book.description}</p>
+        <p>{book.description ?? "No description is currently available"}</p>
         <p>
           <Link to={`/plan/new?book=${book.id}`}>Add to Plan</Link>
         </p>

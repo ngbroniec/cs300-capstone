@@ -91,5 +91,5 @@ test("shows readable text for a book with missing fields", async () => {
   );
   renderAt("/books");
   expect(await screen.findByText("by Unknown creator")).toBeInTheDocument();
-  expect(screen.getByText("Uncategorized · Length not listed")).toBeInTheDocument();
+  expect(screen.getByText("Uncategorized · Time not listed")).toBeInTheDocument();
 });
