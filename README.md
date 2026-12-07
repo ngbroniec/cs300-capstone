@@ -1,9 +1,14 @@
 # CS300 React Capstone Project
 
 Name: Nicholas Broniec
-Live URL: 
+
+Live URL: https://ngbroniec.github.io/cs300-capstone
+
 How to run and test: Use 'npm ci', 'npm run dev', 'npm test', and 'npm run build'
-Description: 
+
+Description: The Reading Planner helps a Alex browse and search a catalog of fictional books and open one book's details.
+Alex can add a planned reading entry through a validated form.
+The plan page lists every entry with the total planned minutes, and the app shows clear loading, empty and error states with a Retry button.
 
 ## Reading Explorer and Planner (Recommended)
 
